@@ -1,16 +1,16 @@
 {
   "status": "ok",
   "source": "https://hjks.jepx.or.jp/hjks/outages",
-  "retrieved_at": "2026-11-28T12:59:20.096763+09:00",
+  "retrieved_at": "2026-11-29T07:43:59.274432+09:00",
   "source_rows": 60319,
   "filter": "starts on date or overlaps dated scheduled recovery; undated older records excluded",
   "dates": {
-    "2026-11-28": {
-      "matching_records": 223,
+    "2026-11-29": {
+      "matching_records": 203,
       "by_category": {
-        "計画停止": 183,
-        "出力低下": 35,
-        "計画外停止": 5
+        "出力低下": 30,
+        "計画停止": 169,
+        "計画外停止": 4
       },
       "largest_disclosed_records": [
         {
@@ -155,11 +155,11 @@
         }
       ]
     },
-    "2026-11-29": {
-      "matching_records": 205,
+    "2026-11-30": {
+      "matching_records": 218,
       "by_category": {
-        "計画停止": 172,
-        "出力低下": 29,
+        "出力低下": 28,
+        "計画停止": 186,
         "計画外停止": 4
       },
       "largest_disclosed_records": [
