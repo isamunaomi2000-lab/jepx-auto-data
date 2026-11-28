@@ -1,28 +1,49 @@
 {
   "today": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_YOSOKU.csv",
-    "date": "2026-11-28",
-    "downloaded_at_jst": "2026-11-28T19:13:36.153364+09:00",
-    "status": "error",
-    "error": "HTTP Error 403: Forbidden"
+    "date": "2026-11-29",
+    "downloaded_at_jst": "2026-11-29T07:36:26.765893+09:00",
+    "status": "ok",
+    "period_count": 48,
+    "peak_demand_period": 38,
+    "peak_demand_30min_kwh": 16097000,
+    "peak_generation_30min_kwh": 13825000,
+    "peak_wind_solar_30min_kwh": 6197144
   },
   "tomorrow": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_ONCE_YOSOKU.csv",
-    "date": "2026-11-29",
-    "downloaded_at_jst": "2026-11-28T19:13:36.153364+09:00",
-    "status": "error",
-    "error": "HTTP Error 403: Forbidden"
+    "date": "2026-11-30",
+    "downloaded_at_jst": "2026-11-29T07:36:26.765893+09:00",
+    "status": "not_published",
+    "published_metadata_date": "20261129",
+    "period_count": 0
   },
   "yesterday_actual": {
     "source": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202611_03.csv",
-    "date": "2026-11-27",
-    "downloaded_at_jst": "2026-11-28T19:13:36.153364+09:00",
-    "status": "error",
-    "error": "monthly CSV: HTTP Error 403: Forbidden; archive: HTTP Error 403: Forbidden"
+    "date": "2026-11-28",
+    "downloaded_at_jst": "2026-11-29T07:36:26.765893+09:00",
+    "status": "ok",
+    "period_count": 48,
+    "peak_demand_period": 20,
+    "peak_demand_30min_kwh": 16125500,
+    "peak_supply_actual_30min_kwh": 16125500,
+    "peak_wind_solar_30min_kwh": 3812500
   },
   "supply": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/juyo-s1-j.csv",
-    "status": "error",
-    "error": "HTTP Error 403: Forbidden"
+    "published_at": "2026-11-29T07:30:00+09:00",
+    "today": {
+      "date": "2026-11-29",
+      "status": "ok",
+      "demand_peak_mw": 32100,
+      "supply_at_demand_peak_mw": 35840,
+      "demand_peak_time": "19:00～20:00",
+      "usage_peak_percent": 89.0,
+      "usage_peak_time": "15:00～16:00"
+    },
+    "tomorrow": {
+      "date": "2026-11-30",
+      "status": "not_published"
+    }
   }
 }
