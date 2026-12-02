@@ -2,26 +2,29 @@
   "today": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_YOSOKU.csv",
     "date": "2026-12-02",
-    "downloaded_at_jst": "2026-12-02T08:36:53.980282+09:00",
+    "downloaded_at_jst": "2026-12-02T20:37:45.582166+09:00",
     "status": "ok",
     "period_count": 48,
     "peak_demand_period": 20,
-    "peak_demand_30min_kwh": 17780000,
-    "peak_generation_30min_kwh": 15663500,
-    "peak_wind_solar_30min_kwh": 4474527
+    "peak_demand_30min_kwh": 17893000,
+    "peak_generation_30min_kwh": 17462500,
+    "peak_wind_solar_30min_kwh": 5628709
   },
   "tomorrow": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_ONCE_YOSOKU.csv",
     "date": "2026-12-03",
-    "downloaded_at_jst": "2026-12-02T08:36:53.980282+09:00",
-    "status": "not_published",
-    "published_metadata_date": "20261202",
-    "period_count": 0
+    "downloaded_at_jst": "2026-12-02T20:37:45.582166+09:00",
+    "status": "ok",
+    "period_count": 48,
+    "peak_demand_period": 20,
+    "peak_demand_30min_kwh": 17796000,
+    "peak_generation_30min_kwh": 16204500,
+    "peak_wind_solar_30min_kwh": 5373770
   },
   "yesterday_actual": {
     "source": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202612_03.csv",
     "date": "2026-12-01",
-    "downloaded_at_jst": "2026-12-02T08:36:53.980282+09:00",
+    "downloaded_at_jst": "2026-12-02T20:37:45.582166+09:00",
     "status": "ok",
     "period_count": 48,
     "peak_demand_period": 19,
@@ -31,19 +34,24 @@
   },
   "supply": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/juyo-s1-j.csv",
-    "published_at": "2026-12-02T08:30:00+09:00",
+    "published_at": "2026-12-02T20:30:00+09:00",
     "today": {
       "date": "2026-12-02",
       "status": "ok",
-      "demand_peak_mw": 35440,
-      "supply_at_demand_peak_mw": 42500,
+      "demand_peak_mw": 35550,
+      "supply_at_demand_peak_mw": 42580,
       "demand_peak_time": "9:00～10:00",
       "usage_peak_percent": 86.0,
       "usage_peak_time": "0:00～1:00"
     },
     "tomorrow": {
       "date": "2026-12-03",
-      "status": "not_published"
+      "status": "ok",
+      "demand_peak_mw": 35550,
+      "supply_at_demand_peak_mw": 40380,
+      "demand_peak_time": "9:00～10:00",
+      "usage_peak_percent": 92.0,
+      "usage_peak_time": "4:00～5:00"
     }
   }
 }
