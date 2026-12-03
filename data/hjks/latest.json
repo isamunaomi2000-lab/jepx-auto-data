@@ -1,14 +1,14 @@
 {
   "status": "ok",
   "source": "https://hjks.jepx.or.jp/hjks/outages",
-  "retrieved_at": "2026-12-03T07:49:17.846849+09:00",
-  "source_rows": 60571,
+  "retrieved_at": "2026-12-04T07:43:48.046245+09:00",
+  "source_rows": 60583,
   "filter": "starts on date or overlaps dated scheduled recovery; undated older records excluded",
   "dates": {
-    "2026-12-03": {
-      "matching_records": 186,
+    "2026-12-04": {
+      "matching_records": 183,
       "by_category": {
-        "計画停止": 161,
+        "計画停止": 158,
         "出力低下": 21,
         "計画外停止": 4
       },
@@ -56,6 +56,20 @@
           "updated_at": "2026/10/05 14:22"
         },
         {
+          "area": "中部",
+          "station_code": "47195",
+          "station": "碧南火力発電所",
+          "unit": "碧南５号",
+          "capacity_kw": "1000000",
+          "category": "計画停止",
+          "reason_type": "停止・設備故障",
+          "reduction_kw": "",
+          "starts_at": "2026/11/21 00:00",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2026/12/08",
+          "updated_at": "2026/12/03 16:21"
+        },
+        {
           "area": "東京",
           "station_code": "34025",
           "station": "袖ケ浦火力発電所",
@@ -138,28 +152,14 @@
           "recovery_outlook": "あり",
           "scheduled_recovery": "2026/12/05",
           "updated_at": "2026/12/02 09:44"
-        },
-        {
-          "area": "関西",
-          "station_code": "5115664F60",
-          "station": "神戸発電所",
-          "unit": "２号機",
-          "capacity_kw": "700000",
-          "category": "計画停止",
-          "reason_type": "停止・定期検査等",
-          "reduction_kw": "",
-          "starts_at": "2026/10/01 01:00",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2027/05/31",
-          "updated_at": "2026/11/13 15:08"
         }
       ]
     },
-    "2026-12-04": {
-      "matching_records": 181,
+    "2026-12-05": {
+      "matching_records": 179,
       "by_category": {
-        "計画停止": 157,
-        "出力低下": 20,
+        "計画停止": 154,
+        "出力低下": 21,
         "計画外停止": 4
       },
       "largest_disclosed_records": [
@@ -206,6 +206,20 @@
           "updated_at": "2026/10/05 14:22"
         },
         {
+          "area": "中部",
+          "station_code": "47195",
+          "station": "碧南火力発電所",
+          "unit": "碧南５号",
+          "capacity_kw": "1000000",
+          "category": "計画停止",
+          "reason_type": "停止・設備故障",
+          "reduction_kw": "",
+          "starts_at": "2026/11/21 00:00",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2026/12/08",
+          "updated_at": "2026/12/03 16:21"
+        },
+        {
           "area": "東京",
           "station_code": "34025",
           "station": "袖ケ浦火力発電所",
@@ -288,20 +302,6 @@
           "recovery_outlook": "あり",
           "scheduled_recovery": "2026/12/05",
           "updated_at": "2026/12/02 09:44"
-        },
-        {
-          "area": "関西",
-          "station_code": "5115664F60",
-          "station": "神戸発電所",
-          "unit": "２号機",
-          "capacity_kw": "700000",
-          "category": "計画停止",
-          "reason_type": "停止・定期検査等",
-          "reduction_kw": "",
-          "starts_at": "2026/10/01 01:00",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2027/05/31",
-          "updated_at": "2026/11/13 15:08"
         }
       ]
     }
