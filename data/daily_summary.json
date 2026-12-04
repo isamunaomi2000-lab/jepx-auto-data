@@ -1,35 +1,35 @@
 {
   "source": "https://www.jepx.jp/js/csv_read.php?dir=spot_summary&file=spot_summary_2026.csv",
-  "retrieved_at": "2026-12-04T08:29:21.380877+09:00",
-  "date": "2026-12-04",
-  "previous_date": "2026-12-03",
+  "retrieved_at": "2026-12-05T07:41:04.488824+09:00",
+  "date": "2026-12-05",
+  "previous_date": "2026-12-04",
   "unit": "JPY/kWh",
   "period_count": 48,
-  "contracted_total_kwh": 1096104450,
+  "contracted_total_kwh": 1004647750,
   "prices": {
     "system": {
-      "average": 21.77,
-      "maximum": 32.0,
-      "minimum": 6.0,
-      "average_change": -2.69
+      "average": 20.07,
+      "maximum": 25.3,
+      "minimum": 8.69,
+      "average_change": -1.7
     },
     "tokyo": {
-      "average": 24.45,
-      "maximum": 35.0,
-      "minimum": 8.0,
-      "average_change": -0.5
+      "average": 22.21,
+      "maximum": 26.87,
+      "minimum": 8.46,
+      "average_change": -2.24
     },
     "kansai": {
-      "average": 22.46,
-      "maximum": 32.3,
-      "minimum": 9.81,
-      "average_change": -1.32
+      "average": 12.19,
+      "maximum": 23.55,
+      "minimum": 1.0,
+      "average_change": -10.27
     },
     "kyushu": {
-      "average": 18.24,
-      "maximum": 32.3,
-      "minimum": 0.01,
-      "average_change": -3.6
+      "average": 11.19,
+      "maximum": 20.0,
+      "minimum": 1.0,
+      "average_change": -7.05
     }
   }
 }
