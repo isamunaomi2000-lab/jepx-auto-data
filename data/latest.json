@@ -1,7 +1,7 @@
 {
   "source": "https://www.jepx.jp/js/csv_read.php?dir=spot_summary&file=spot_summary_2026.csv",
-  "retrieved_at": "2026-12-06T07:30:07.193300+09:00",
-  "row_count": 12000,
+  "retrieved_at": "2026-12-06T10:59:43.073943+09:00",
+  "row_count": 12048,
   "columns": [
     "datetime",
     "Date",
