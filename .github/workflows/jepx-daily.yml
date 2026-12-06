@@ -10,7 +10,7 @@ on:
       - '.github/workflows/jepx-daily.yml'
       - 'scripts/fetch_jepx.py'
   schedule:
-    - cron: '50 21 * * *'
+    - cron: '10 21 * * *'
 
 concurrency:
   group: jepx-daily-${{ github.ref }}
