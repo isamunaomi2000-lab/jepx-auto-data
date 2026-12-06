@@ -9,7 +9,7 @@ on:
       - '.github/workflows/tepco-daily.yml'
       - 'scripts/fetch_tepco.py'
   schedule:
-    - cron: '0 22 * * *'
+    - cron: '20 21 * * *'
     - cron: '20 9 * * *'
 
 permissions:
