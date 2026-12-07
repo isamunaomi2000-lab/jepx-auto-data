@@ -1,5 +1,6 @@
 """Download the public HJKS CSV and select outages overlapping report dates."""
 import argparse
+import time
 import csv
 import io
 import json
@@ -112,8 +113,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, help="Official CSV downloaded in a browser")
     args = parser.parse_args()
-    content = args.csv.read_bytes().decode("cp932") if args.csv else download()
-    result = collect(datetime.now(JST), content)
+    for attempt in range(1, 12):
+        print(f"{datetime.now(JST).isoformat()} HJKS attempt {attempt}/11", flush=True)
+        try:
+            content = args.csv.read_bytes().decode("cp932") if args.csv else download()
+            result = collect(datetime.now(JST), content)
+            break
+        except Exception as error:
+            print(f"HJKS failure: {error}", flush=True)
+            if args.csv or attempt == 11:
+                raise
+            time.sleep(300)
     output = Path("data/hjks/latest.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
