@@ -1,6 +1,11 @@
 name: HJKS recovery
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hjks-retry.yml'
+      - 'scripts/fetch_hjks.py'
   schedule:
     - cron: '35 20 * * *'
 permissions:
