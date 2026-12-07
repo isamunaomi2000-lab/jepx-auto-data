@@ -1,0 +1,25 @@
+name: Power retry smoke test
+on:
+  push:
+    branches: [fix/power-retry-20261208]
+    paths:
+      - '.github/workflows/power-retry-test.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [jepx, tepco, hjks]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile collector
+        run: python -m py_compile scripts/fetch_${{ matrix.source }}.py
+      - name: Test live collection without publishing
+        run: timeout 240 python scripts/fetch_${{ matrix.source }}.py
