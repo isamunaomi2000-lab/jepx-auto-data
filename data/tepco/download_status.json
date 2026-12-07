@@ -2,7 +2,7 @@
   "today": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_YOSOKU.csv",
     "date": "2026-12-08",
-    "downloaded_at_jst": "2026-12-08T07:21:07.032177+09:00",
+    "downloaded_at_jst": "2026-12-08T07:42:40.440990+09:00",
     "status": "ok",
     "period_count": 48,
     "peak_demand_period": 19,
@@ -13,7 +13,7 @@
   "tomorrow": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_ONCE_YOSOKU.csv",
     "date": "2026-12-09",
-    "downloaded_at_jst": "2026-12-08T07:21:07.032177+09:00",
+    "downloaded_at_jst": "2026-12-08T07:42:40.440990+09:00",
     "status": "not_published",
     "published_metadata_date": "20261208",
     "period_count": 0
@@ -21,7 +21,7 @@
   "yesterday_actual": {
     "source": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202612_03.csv",
     "date": "2026-12-07",
-    "downloaded_at_jst": "2026-12-08T07:21:07.032177+09:00",
+    "downloaded_at_jst": "2026-12-08T07:42:40.440990+09:00",
     "status": "ok",
     "period_count": 48,
     "peak_demand_period": 34,
@@ -31,7 +31,7 @@
   },
   "supply": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/juyo-s1-j.csv",
-    "published_at": "2026-12-08T07:15:00+09:00",
+    "published_at": "2026-12-08T07:35:00+09:00",
     "today": {
       "date": "2026-12-08",
       "status": "ok",
