@@ -22,7 +22,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 100
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,7 +35,13 @@ jobs:
       - name: Download TEPCO forecast data
         id: download
         continue-on-error: true
-        run: python scripts/fetch_tepco.py
+        run: |
+            for attempt in $(seq 1 11); do
+              echo "$(TZ=Asia/Tokyo date -Iseconds) attempt $attempt/11"
+              if timeout 240 python scripts/fetch_tepco.py; then exit 0; fi
+              if [ "$attempt" -lt 11 ]; then sleep 300; fi
+            done
+            exit 1
 
       - name: Save forecast data
         run: |
