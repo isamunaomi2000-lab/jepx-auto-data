@@ -1,0 +1,28 @@
+name: HJKS recovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hjks-recovery
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect verified HJKS data
+        run: python scripts/fetch_hjks.py
+      - name: Save verified results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/hjks/latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update verified HJKS data"
+            bash scripts/push_data.sh
+          fi
