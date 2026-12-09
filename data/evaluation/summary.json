@@ -1,5 +1,5 @@
 {
-  "evaluated_days": 16,
+  "evaluated_days": 17,
   "compared_days": 1,
   "baseline_wins": 0,
   "tepco_wins": 1,
@@ -178,6 +178,17 @@
       "mae_yen_kwh": 6.775,
       "rmse_yen_kwh": 10.252,
       "bias_yen_kwh": -4.941,
+      "tepco_mae_yen_kwh": "",
+      "tepco_rmse_yen_kwh": "",
+      "tepco_bias_yen_kwh": "",
+      "winner": "not_comparable"
+    },
+    {
+      "date": "2026-12-08",
+      "periods": 48,
+      "mae_yen_kwh": 3.422,
+      "rmse_yen_kwh": 5.343,
+      "bias_yen_kwh": -2.839,
       "tepco_mae_yen_kwh": "",
       "tepco_rmse_yen_kwh": "",
       "tepco_bias_yen_kwh": "",
