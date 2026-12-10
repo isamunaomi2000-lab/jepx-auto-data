@@ -1,16 +1,16 @@
 {
   "status": "ok",
   "source": "https://hjks.jepx.or.jp/hjks/outages",
-  "retrieved_at": "2026-12-04T07:43:48.046245+09:00",
-  "source_rows": 60583,
+  "retrieved_at": "2026-12-11T06:46:54+09:00",
+  "source_rows": 241,
   "filter": "starts on date or overlaps dated scheduled recovery; undated older records excluded",
   "dates": {
-    "2026-12-04": {
-      "matching_records": 183,
+    "2026-12-11": {
+      "matching_records": 170,
       "by_category": {
-        "計画停止": 158,
-        "出力低下": 21,
-        "計画外停止": 4
+        "計画停止": 140,
+        "計画外停止": 7,
+        "出力低下": 23
       },
       "largest_disclosed_records": [
         {
@@ -56,18 +56,32 @@
           "updated_at": "2026/10/05 14:22"
         },
         {
-          "area": "中部",
-          "station_code": "47195",
-          "station": "碧南火力発電所",
-          "unit": "碧南５号",
-          "capacity_kw": "1000000",
+          "area": "四国",
+          "station_code": "83251",
+          "station": "電源開発橘湾火力発電所",
+          "unit": "2号機",
+          "capacity_kw": "1050000",
           "category": "計画停止",
           "reason_type": "停止・設備故障",
           "reduction_kw": "",
-          "starts_at": "2026/11/21 00:00",
+          "starts_at": "2026/12/11 01:54",
+          "recovery_outlook": "なし",
+          "scheduled_recovery": "",
+          "updated_at": "2026/12/09 17:53"
+        },
+        {
+          "area": "東京",
+          "station_code": "34069",
+          "station": "東扇島火力発電所",
+          "unit": "東扇島２号",
+          "capacity_kw": "1000000",
+          "category": "計画停止",
+          "reason_type": "停止・定期検査等",
+          "reduction_kw": "",
+          "starts_at": "2026/12/10 00:00",
           "recovery_outlook": "あり",
-          "scheduled_recovery": "2026/12/08",
-          "updated_at": "2026/12/03 16:21"
+          "scheduled_recovery": "2026/12/17",
+          "updated_at": "2026/11/18 19:51"
         },
         {
           "area": "東京",
@@ -138,29 +152,15 @@
           "recovery_outlook": "あり",
           "scheduled_recovery": "2027/07/10",
           "updated_at": "2026/08/27 17:24"
-        },
-        {
-          "area": "中国",
-          "station_code": "75202",
-          "station": "電源開発竹原火力発電所３号機",
-          "unit": "3号機",
-          "capacity_kw": "700000",
-          "category": "計画停止",
-          "reason_type": "停止・設備故障",
-          "reduction_kw": "",
-          "starts_at": "2026/11/28 02:00",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2026/12/05",
-          "updated_at": "2026/12/02 09:44"
         }
       ]
     },
-    "2026-12-05": {
-      "matching_records": 179,
+    "2026-12-12": {
+      "matching_records": 164,
       "by_category": {
-        "計画停止": 154,
-        "出力低下": 21,
-        "計画外停止": 4
+        "計画外停止": 7,
+        "計画停止": 135,
+        "出力低下": 22
       },
       "largest_disclosed_records": [
         {
@@ -206,18 +206,18 @@
           "updated_at": "2026/10/05 14:22"
         },
         {
-          "area": "中部",
-          "station_code": "47195",
-          "station": "碧南火力発電所",
-          "unit": "碧南５号",
+          "area": "東京",
+          "station_code": "34069",
+          "station": "東扇島火力発電所",
+          "unit": "東扇島２号",
           "capacity_kw": "1000000",
           "category": "計画停止",
-          "reason_type": "停止・設備故障",
+          "reason_type": "停止・定期検査等",
           "reduction_kw": "",
-          "starts_at": "2026/11/21 00:00",
+          "starts_at": "2026/12/10 00:00",
           "recovery_outlook": "あり",
-          "scheduled_recovery": "2026/12/08",
-          "updated_at": "2026/12/03 16:21"
+          "scheduled_recovery": "2026/12/17",
+          "updated_at": "2026/11/18 19:51"
         },
         {
           "area": "東京",
@@ -290,20 +290,27 @@
           "updated_at": "2026/08/27 17:24"
         },
         {
-          "area": "中国",
-          "station_code": "75202",
-          "station": "電源開発竹原火力発電所３号機",
-          "unit": "3号機",
+          "area": "中部",
+          "station_code": "42001",
+          "station": "川越火力発電所",
+          "unit": "川越１号",
           "capacity_kw": "700000",
           "category": "計画停止",
           "reason_type": "停止・設備故障",
           "reduction_kw": "",
-          "starts_at": "2026/11/28 02:00",
+          "starts_at": "2026/12/12 00:00",
           "recovery_outlook": "あり",
-          "scheduled_recovery": "2026/12/05",
-          "updated_at": "2026/12/02 09:44"
+          "scheduled_recovery": "2026/12/14",
+          "updated_at": "2026/12/07 17:11"
         }
       ]
     }
+  },
+  "source_query": {
+    "start_jst": "2026-12-11T00:00:00+09:00",
+    "end_jst": "2026-12-12T23:59:00+09:00",
+    "area": "all",
+    "category": "all",
+    "browser_result_count": 241
   }
 }
