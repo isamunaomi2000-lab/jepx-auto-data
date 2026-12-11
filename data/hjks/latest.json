@@ -1,16 +1,16 @@
 {
   "status": "ok",
   "source": "https://hjks.jepx.or.jp/hjks/outages",
-  "retrieved_at": "2026-12-11T06:46:54+09:00",
-  "source_rows": 241,
+  "retrieved_at": "2026-12-12T06:52:38+09:00",
+  "source_rows": 238,
   "filter": "starts on date or overlaps dated scheduled recovery; undated older records excluded",
   "dates": {
-    "2026-12-11": {
-      "matching_records": 170,
+    "2026-12-12": {
+      "matching_records": 163,
       "by_category": {
-        "計画停止": 140,
         "計画外停止": 7,
-        "出力低下": 23
+        "出力低下": 22,
+        "計画停止": 134
       },
       "largest_disclosed_records": [
         {
@@ -54,20 +54,6 @@
           "recovery_outlook": "あり",
           "scheduled_recovery": "2027/01/18",
           "updated_at": "2026/10/05 14:22"
-        },
-        {
-          "area": "四国",
-          "station_code": "83251",
-          "station": "電源開発橘湾火力発電所",
-          "unit": "2号機",
-          "capacity_kw": "1050000",
-          "category": "計画停止",
-          "reason_type": "停止・設備故障",
-          "reduction_kw": "",
-          "starts_at": "2026/12/11 01:54",
-          "recovery_outlook": "なし",
-          "scheduled_recovery": "",
-          "updated_at": "2026/12/09 17:53"
         },
         {
           "area": "東京",
@@ -152,15 +138,29 @@
           "recovery_outlook": "あり",
           "scheduled_recovery": "2027/07/10",
           "updated_at": "2026/08/27 17:24"
+        },
+        {
+          "area": "中部",
+          "station_code": "42001",
+          "station": "川越火力発電所",
+          "unit": "川越１号",
+          "capacity_kw": "700000",
+          "category": "計画停止",
+          "reason_type": "停止・設備故障",
+          "reduction_kw": "",
+          "starts_at": "2026/12/12 00:00",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2026/12/14",
+          "updated_at": "2026/12/07 17:11"
         }
       ]
     },
-    "2026-12-12": {
-      "matching_records": 164,
+    "2026-12-13": {
+      "matching_records": 168,
       "by_category": {
-        "計画外停止": 7,
-        "計画停止": 135,
-        "出力低下": 22
+        "計画停止": 140,
+        "出力低下": 22,
+        "計画外停止": 6
       },
       "largest_disclosed_records": [
         {
@@ -307,10 +307,9 @@
     }
   },
   "source_query": {
-    "start_jst": "2026-12-11T00:00:00+09:00",
-    "end_jst": "2026-12-12T23:59:00+09:00",
+    "start_jst": "2026-12-12T00:00:00+09:00",
+    "end_jst": "2026-12-13T23:59:00+09:00",
     "area": "all",
-    "category": "all",
-    "browser_result_count": 241
+    "category": "all"
   }
 }
