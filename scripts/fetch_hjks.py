@@ -8,15 +8,15 @@ import csv
 import io
 import json
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from http.cookiejar import CookieJar
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 
-from fetch_jepx import JST
-
+# HJKS reports and the current reporting window use Japan Standard Time (UTC+09:00).
+JST = timezone(timedelta(hours=9), "JST")
 SOURCE = "https://hjks.jepx.or.jp/hjks/outages"
 COLUMNS = {
     "area": "エリア", "station_code": "発電所コード", "station": "発電所名",
