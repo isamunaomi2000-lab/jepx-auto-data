@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Apply the isolated JST change to the production collector
+      - name: Apply isolated JST and HTTPS client changes
         shell: bash
         run: |
           python -S - <<'PY'
@@ -31,13 +31,24 @@ jobs:
           assert code.count(old) == 1
           code = code.replace("from datetime import date, datetime, timedelta", "from datetime import date, datetime, timedelta, timezone")
           code = code.replace(old, 'JST = timezone(timedelta(hours=9), "JST")')
+          old_curl = '        curl = str(Path(os.environ["SystemRoot"]) / "System32" / "curl.exe")'
+          assert code.count(old_curl) == 1
+          code = code.replace("import subprocess", "import subprocess\nimport shutil")
+          git_curl = [
+              '        git_root = Path(shutil.which("git")).resolve().parents[1]',
+              '        candidates = [git_root / "mingw64/bin/curl.exe", git_root / "usr/bin/curl.exe"]',
+              '        curl = str(next(path for path in candidates if path.is_file()))',
+              '        subprocess.run([curl, "--version"], check=True)',
+          ]
+          code = code.replace(old_curl, "\n".join(git_curl))
+          code = code.replace("range(1, 12)", "range(1, 2)").replace("attempt == 11", "attempt == 1")
           path.write_text(code, encoding="utf-8")
           PY
       - name: Verify startup without external timezone data
         env:
           PYTHONTZPATH: ''
         run: python -S scripts/fetch_hjks.py --help
-      - name: Fetch official HJKS data with the Windows HTTPS client
+      - name: Fetch official HJKS data with Git for Windows curl
         env:
           PYTHONTZPATH: ''
         run: python -S -c "import subprocess, sys; subprocess.run([sys.executable, '-S', 'scripts/fetch_hjks.py'], check=True, timeout=85)"
