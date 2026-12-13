@@ -1,0 +1,41 @@
+name: HJKS Windows verification
+on:
+  push:
+    branches: [fix/hjks-jst-20261213]
+    paths:
+      - '.github/workflows/hjks-windows-verification.yml'
+      - 'scripts/fetch_hjks.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch official HJKS data without external timezone data
+        env:
+          PYTHONTZPATH: ''
+        run: python -S scripts/fetch_hjks.py
+      - name: Read back and validate the saved HJKS output
+        run: |
+          @'
+          from datetime import datetime, timedelta, timezone
+          import json
+          from pathlib import Path
+
+          path = Path("data/hjks/latest.json")
+          result = json.loads(path.read_text(encoding="utf-8"))
+          retrieved = datetime.fromisoformat(result["retrieved_at"])
+          jst = timezone(timedelta(hours=9))
+          dates = {retrieved.date().isoformat(), (retrieved.date() + timedelta(days=1)).isoformat()}
+          assert result["status"] == "ok" and result["source_rows"] > 0
+          assert result["source"] == "https://hjks.jepx.or.jp/hjks/outages"
+          assert retrieved.utcoffset() == jst.utcoffset(None) and set(result["dates"]) == dates
+          print(f"HJKS read-back verified for {', '.join(sorted(dates))}")
+          '@ | python -S -
