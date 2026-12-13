@@ -1,165 +1,15 @@
 {
   "status": "ok",
   "source": "https://hjks.jepx.or.jp/hjks/outages",
-  "retrieved_at": "2026-12-12T06:52:38+09:00",
-  "source_rows": 238,
+  "retrieved_at": "2026-12-14T06:51:18+09:00",
+  "source_rows": 242,
   "filter": "starts on date or overlaps dated scheduled recovery; undated older records excluded",
   "dates": {
-    "2026-12-12": {
-      "matching_records": 163,
+    "2026-12-14": {
+      "matching_records": 161,
       "by_category": {
-        "計画外停止": 7,
-        "出力低下": 22,
-        "計画停止": 134
-      },
-      "largest_disclosed_records": [
-        {
-          "area": "関西",
-          "station_code": "63B53",
-          "station": "大飯発電所",
-          "unit": "３号機",
-          "capacity_kw": "1180000",
-          "category": "計画外停止",
-          "reason_type": "停止・設備故障",
-          "reduction_kw": "",
-          "starts_at": "2026/08/08 23:56",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2027/01/22",
-          "updated_at": "2026/10/29 17:18"
-        },
-        {
-          "area": "関西",
-          "station_code": "63B53",
-          "station": "大飯発電所",
-          "unit": "３号機",
-          "capacity_kw": "1180000",
-          "category": "計画停止",
-          "reason_type": "停止・定期検査等",
-          "reduction_kw": "",
-          "starts_at": "2026/10/05 10:00",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2027/01/22",
-          "updated_at": "2026/10/29 17:17"
-        },
-        {
-          "area": "九州",
-          "station_code": "95001",
-          "station": "玄海原子力発電所",
-          "unit": "４号機",
-          "capacity_kw": "1180000",
-          "category": "計画停止",
-          "reason_type": "停止・定期検査等",
-          "reduction_kw": "",
-          "starts_at": "2026/11/12 09:00",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2027/01/18",
-          "updated_at": "2026/10/05 14:22"
-        },
-        {
-          "area": "東京",
-          "station_code": "34069",
-          "station": "東扇島火力発電所",
-          "unit": "東扇島２号",
-          "capacity_kw": "1000000",
-          "category": "計画停止",
-          "reason_type": "停止・定期検査等",
-          "reduction_kw": "",
-          "starts_at": "2026/12/10 00:00",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2026/12/17",
-          "updated_at": "2026/11/18 19:51"
-        },
-        {
-          "area": "東京",
-          "station_code": "34025",
-          "station": "袖ケ浦火力発電所",
-          "unit": "袖ケ浦２号",
-          "capacity_kw": "1000000",
-          "category": "計画停止",
-          "reason_type": "停止・長期計画停止",
-          "reduction_kw": "",
-          "starts_at": "2026/09/19 00:00",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2027/03/31",
-          "updated_at": "2026/09/10 17:25"
-        },
-        {
-          "area": "九州",
-          "station_code": "95062",
-          "station": "松浦発電所",
-          "unit": "２号機",
-          "capacity_kw": "1000000",
-          "category": "計画停止",
-          "reason_type": "停止・定期検査等",
-          "reduction_kw": "",
-          "starts_at": "2026/09/12 01:30",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2026/12/18",
-          "updated_at": "2026/09/09 13:41"
-        },
-        {
-          "area": "東京",
-          "station_code": "34068",
-          "station": "東扇島火力発電所",
-          "unit": "東扇島１号",
-          "capacity_kw": "1000000",
-          "category": "計画停止",
-          "reason_type": "停止・長期計画停止",
-          "reduction_kw": "",
-          "starts_at": "2026/04/01 00:00",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2027/03/31",
-          "updated_at": "2026/03/27 09:31"
-        },
-        {
-          "area": "東京",
-          "station_code": "34091",
-          "station": "常陸那珂火力発電所",
-          "unit": "常陸那珂１号",
-          "capacity_kw": "1000000",
-          "category": "計画停止",
-          "reason_type": "停止・定期検査等",
-          "reduction_kw": "",
-          "starts_at": "2026/09/07 00:00",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2027/01/14",
-          "updated_at": "2025/08/20 16:42"
-        },
-        {
-          "area": "関西",
-          "station_code": "63D54",
-          "station": "高浜発電所",
-          "unit": "４号機",
-          "capacity_kw": "870000",
-          "category": "計画停止",
-          "reason_type": "停止・定期検査等",
-          "reduction_kw": "",
-          "starts_at": "2026/11/14 11:00",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2027/07/10",
-          "updated_at": "2026/08/27 17:24"
-        },
-        {
-          "area": "中部",
-          "station_code": "42001",
-          "station": "川越火力発電所",
-          "unit": "川越１号",
-          "capacity_kw": "700000",
-          "category": "計画停止",
-          "reason_type": "停止・設備故障",
-          "reduction_kw": "",
-          "starts_at": "2026/12/12 00:00",
-          "recovery_outlook": "あり",
-          "scheduled_recovery": "2026/12/14",
-          "updated_at": "2026/12/07 17:11"
-        }
-      ]
-    },
-    "2026-12-13": {
-      "matching_records": 168,
-      "by_category": {
-        "計画停止": 140,
-        "出力低下": 22,
+        "出力低下": 21,
+        "計画停止": 134,
         "計画外停止": 6
       },
       "largest_disclosed_records": [
@@ -290,26 +140,178 @@
           "updated_at": "2026/08/27 17:24"
         },
         {
-          "area": "中部",
-          "station_code": "42001",
-          "station": "川越火力発電所",
-          "unit": "川越１号",
+          "area": "関西",
+          "station_code": "5115664F60",
+          "station": "神戸発電所",
+          "unit": "２号機",
           "capacity_kw": "700000",
+          "category": "計画停止",
+          "reason_type": "停止・定期検査等",
+          "reduction_kw": "",
+          "starts_at": "2026/10/01 01:00",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2027/05/31",
+          "updated_at": "2026/11/13 15:08"
+        }
+      ]
+    },
+    "2026-12-15": {
+      "matching_records": 167,
+      "by_category": {
+        "出力低下": 25,
+        "計画停止": 136,
+        "計画外停止": 6
+      },
+      "largest_disclosed_records": [
+        {
+          "area": "関西",
+          "station_code": "63B53",
+          "station": "大飯発電所",
+          "unit": "３号機",
+          "capacity_kw": "1180000",
+          "category": "計画外停止",
+          "reason_type": "停止・設備故障",
+          "reduction_kw": "",
+          "starts_at": "2026/08/08 23:56",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2027/01/22",
+          "updated_at": "2026/10/29 17:18"
+        },
+        {
+          "area": "関西",
+          "station_code": "63B53",
+          "station": "大飯発電所",
+          "unit": "３号機",
+          "capacity_kw": "1180000",
+          "category": "計画停止",
+          "reason_type": "停止・定期検査等",
+          "reduction_kw": "",
+          "starts_at": "2026/10/05 10:00",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2027/01/22",
+          "updated_at": "2026/10/29 17:17"
+        },
+        {
+          "area": "九州",
+          "station_code": "95001",
+          "station": "玄海原子力発電所",
+          "unit": "４号機",
+          "capacity_kw": "1180000",
+          "category": "計画停止",
+          "reason_type": "停止・定期検査等",
+          "reduction_kw": "",
+          "starts_at": "2026/11/12 09:00",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2027/01/18",
+          "updated_at": "2026/10/05 14:22"
+        },
+        {
+          "area": "中部",
+          "station_code": "46210",
+          "station": "武豊火力発電所",
+          "unit": "武豊５号",
+          "capacity_kw": "1070000",
           "category": "計画停止",
           "reason_type": "停止・設備故障",
           "reduction_kw": "",
-          "starts_at": "2026/12/12 00:00",
+          "starts_at": "2026/12/15 00:00",
           "recovery_outlook": "あり",
-          "scheduled_recovery": "2026/12/14",
-          "updated_at": "2026/12/07 17:11"
+          "scheduled_recovery": "2026/12/27",
+          "updated_at": "2026/12/10 17:42"
+        },
+        {
+          "area": "東京",
+          "station_code": "34069",
+          "station": "東扇島火力発電所",
+          "unit": "東扇島２号",
+          "capacity_kw": "1000000",
+          "category": "計画停止",
+          "reason_type": "停止・定期検査等",
+          "reduction_kw": "",
+          "starts_at": "2026/12/10 00:00",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2026/12/17",
+          "updated_at": "2026/11/18 19:51"
+        },
+        {
+          "area": "東京",
+          "station_code": "34025",
+          "station": "袖ケ浦火力発電所",
+          "unit": "袖ケ浦２号",
+          "capacity_kw": "1000000",
+          "category": "計画停止",
+          "reason_type": "停止・長期計画停止",
+          "reduction_kw": "",
+          "starts_at": "2026/09/19 00:00",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2027/03/31",
+          "updated_at": "2026/09/10 17:25"
+        },
+        {
+          "area": "九州",
+          "station_code": "95062",
+          "station": "松浦発電所",
+          "unit": "２号機",
+          "capacity_kw": "1000000",
+          "category": "計画停止",
+          "reason_type": "停止・定期検査等",
+          "reduction_kw": "",
+          "starts_at": "2026/09/12 01:30",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2026/12/18",
+          "updated_at": "2026/09/09 13:41"
+        },
+        {
+          "area": "東京",
+          "station_code": "34068",
+          "station": "東扇島火力発電所",
+          "unit": "東扇島１号",
+          "capacity_kw": "1000000",
+          "category": "計画停止",
+          "reason_type": "停止・長期計画停止",
+          "reduction_kw": "",
+          "starts_at": "2026/04/01 00:00",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2027/03/31",
+          "updated_at": "2026/03/27 09:31"
+        },
+        {
+          "area": "東京",
+          "station_code": "34091",
+          "station": "常陸那珂火力発電所",
+          "unit": "常陸那珂１号",
+          "capacity_kw": "1000000",
+          "category": "計画停止",
+          "reason_type": "停止・定期検査等",
+          "reduction_kw": "",
+          "starts_at": "2026/09/07 00:00",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2027/01/14",
+          "updated_at": "2025/08/20 16:42"
+        },
+        {
+          "area": "関西",
+          "station_code": "63D54",
+          "station": "高浜発電所",
+          "unit": "４号機",
+          "capacity_kw": "870000",
+          "category": "計画停止",
+          "reason_type": "停止・定期検査等",
+          "reduction_kw": "",
+          "starts_at": "2026/11/14 11:00",
+          "recovery_outlook": "あり",
+          "scheduled_recovery": "2027/07/10",
+          "updated_at": "2026/08/27 17:24"
         }
       ]
     }
   },
+  "verified_at": "2026-12-14T06:52:02.721374+09:00",
   "source_query": {
-    "start_jst": "2026-12-12T00:00:00+09:00",
-    "end_jst": "2026-12-13T23:59:00+09:00",
+    "start_jst": "2026-12-14T00:00:00+09:00",
+    "end_jst": "2026-12-15T23:59:00+09:00",
     "area": "all",
     "category": "all"
-  }
+  },
+  "browser_matches": 242
 }
