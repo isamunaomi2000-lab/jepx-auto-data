@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Apply isolated JST and HTTPS client changes
+      - name: Apply isolated JST and Python HTTPS changes
         shell: bash
         run: |
           python -S - <<'PY'
@@ -31,16 +31,9 @@ jobs:
           assert code.count(old) == 1
           code = code.replace("from datetime import date, datetime, timedelta", "from datetime import date, datetime, timedelta, timezone")
           code = code.replace(old, 'JST = timezone(timedelta(hours=9), "JST")')
-          old_curl = '        curl = str(Path(os.environ["SystemRoot"]) / "System32" / "curl.exe")'
-          assert code.count(old_curl) == 1
-          code = code.replace("import subprocess", "import subprocess\nimport shutil")
-          git_curl = [
-              '        git_root = Path(shutil.which("git")).resolve().parents[1]',
-              '        candidates = [git_root / "mingw64/bin/curl.exe", git_root / "usr/bin/curl.exe"]',
-              '        curl = str(next(path for path in candidates if path.is_file()))',
-              '        subprocess.run([curl, "--version"], check=True)',
-          ]
-          code = code.replace(old_curl, "\n".join(git_curl))
+          windows_transport = code.index('    if os.name == "nt":\n')
+          python_transport = code.index("    opener = build_opener", windows_transport)
+          code = code[:windows_transport] + code[python_transport:]
           code = code.replace("range(1, 12)", "range(1, 2)").replace("attempt == 11", "attempt == 1")
           path.write_text(code, encoding="utf-8")
           PY
@@ -48,7 +41,7 @@ jobs:
         env:
           PYTHONTZPATH: ''
         run: python -S scripts/fetch_hjks.py --help
-      - name: Fetch official HJKS data with Git for Windows curl
+      - name: Fetch official HJKS data with standard Python HTTPS
         env:
           PYTHONTZPATH: ''
         run: python -S -c "import subprocess, sys; subprocess.run([sys.executable, '-S', 'scripts/fetch_hjks.py'], check=True, timeout=85)"
