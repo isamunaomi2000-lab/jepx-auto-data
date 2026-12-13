@@ -1,4 +1,4 @@
-name: HJKS Windows verification
+name: HJKS Linux verification
 on:
   push:
     branches: [fix/hjks-jst-20261213]
@@ -9,8 +9,8 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: windows-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,7 +24,7 @@ jobs:
         run: python -S scripts/fetch_hjks.py
       - name: Read back and validate the saved HJKS output
         run: |
-          @'
+          python -S - <<'PY'
           from datetime import datetime, timedelta, timezone
           import json
           from pathlib import Path
@@ -38,4 +38,4 @@ jobs:
           assert result["source"] == "https://hjks.jepx.or.jp/hjks/outages"
           assert retrieved.utcoffset() == jst.utcoffset(None) and set(result["dates"]) == dates
           print(f"HJKS read-back verified for {', '.join(sorted(dates))}")
-          '@ | python -S -
+          PY
