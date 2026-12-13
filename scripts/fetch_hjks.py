@@ -1,9 +1,6 @@
 """Download the public HJKS CSV and select outages overlapping report dates."""
 import argparse
 import time
-import os
-import subprocess
-from tempfile import TemporaryDirectory
 import csv
 import io
 import json
@@ -62,24 +59,6 @@ def export_request(page):
 
 
 def download():
-    if os.name == "nt":
-        # Use Windows' native HTTPS client and trust store on the Windows runner.
-        curl = str(Path(os.environ["SystemRoot"]) / "System32" / "curl.exe")
-        options = [curl, "--fail", "--silent", "--show-error", "--max-time", "35"]
-        with TemporaryDirectory() as directory:
-            cookies = str(Path(directory) / "cookies")
-            page = subprocess.run(
-                [*options, "--cookie-jar", cookies, SOURCE], check=True, stdout=subprocess.PIPE,
-            ).stdout
-            url, body = export_request(page)
-            raw = subprocess.run(
-                [*options, "--cookie", cookies, "--referer", SOURCE,
-                 "--header", "Content-Type: application/x-www-form-urlencoded",
-                 "--data-binary", "@-", url],
-                input=body, check=True, stdout=subprocess.PIPE,
-            ).stdout
-        return raw.decode("cp932")
-
     opener = build_opener(HTTPCookieProcessor(CookieJar()))
     with opener.open(SOURCE, timeout=25) as response:
         url, body = export_request(response.read())
