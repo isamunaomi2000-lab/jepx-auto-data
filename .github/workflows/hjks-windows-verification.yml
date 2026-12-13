@@ -1,4 +1,4 @@
-name: HJKS Linux verification
+name: HJKS Windows verification
 on:
   push:
     branches: [fix/hjks-jst-20261213]
@@ -9,20 +9,40 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
+    runs-on: windows-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: 2e08a64b23731410adf5d786511ef5d7c9fe2e17
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch official HJKS data without external timezone data
+      - name: Apply the isolated JST change to the production collector
+        shell: bash
+        run: |
+          python -S - <<'PY'
+          from pathlib import Path
+
+          path = Path("scripts/fetch_hjks.py")
+          code = path.read_text(encoding="utf-8")
+          old = "from fetch_jepx import JST"
+          assert code.count(old) == 1
+          code = code.replace("from datetime import date, datetime, timedelta", "from datetime import date, datetime, timedelta, timezone")
+          code = code.replace(old, 'JST = timezone(timedelta(hours=9), "JST")')
+          path.write_text(code, encoding="utf-8")
+          PY
+      - name: Verify startup without external timezone data
         env:
           PYTHONTZPATH: ''
-        run: python -S scripts/fetch_hjks.py
+        run: python -S scripts/fetch_hjks.py --help
+      - name: Fetch official HJKS data with the Windows HTTPS client
+        env:
+          PYTHONTZPATH: ''
+        run: python -S -c "import subprocess, sys; subprocess.run([sys.executable, '-S', 'scripts/fetch_hjks.py'], check=True, timeout=85)"
       - name: Read back and validate the saved HJKS output
+        shell: bash
         run: |
           python -S - <<'PY'
           from datetime import datetime, timedelta, timezone
