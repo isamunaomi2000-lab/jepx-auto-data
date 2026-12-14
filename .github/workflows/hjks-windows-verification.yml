@@ -1,4 +1,4 @@
-name: HJKS Windows verification
+name: HJKS Linux verification
 on:
   push:
     branches: [fix/hjks-jst-20261213]
@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
