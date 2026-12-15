@@ -1,57 +1,49 @@
 {
   "today": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_YOSOKU.csv",
-    "date": "2026-12-15",
-    "downloaded_at_jst": "2026-12-15T20:02:09.372290+09:00",
-    "status": "ok",
-    "period_count": 48,
-    "peak_demand_period": 36,
-    "peak_demand_30min_kwh": 20800000,
-    "peak_generation_30min_kwh": 18665000,
-    "peak_wind_solar_30min_kwh": 3878358
-  },
-  "tomorrow": {
-    "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_ONCE_YOSOKU.csv",
     "date": "2026-12-16",
-    "downloaded_at_jst": "2026-12-15T20:02:09.372290+09:00",
+    "downloaded_at_jst": "2026-12-16T07:35:38.307126+09:00",
     "status": "ok",
     "period_count": 48,
     "peak_demand_period": 19,
-    "peak_demand_30min_kwh": 21260500,
-    "peak_generation_30min_kwh": 18451750,
-    "peak_wind_solar_30min_kwh": 2539870
+    "peak_demand_30min_kwh": 20852500,
+    "peak_generation_30min_kwh": 18228500,
+    "peak_wind_solar_30min_kwh": 2036178
+  },
+  "tomorrow": {
+    "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_ONCE_YOSOKU.csv",
+    "date": "2026-12-17",
+    "downloaded_at_jst": "2026-12-16T07:35:38.307126+09:00",
+    "status": "not_published",
+    "published_metadata_date": "20261216",
+    "period_count": 0
   },
   "yesterday_actual": {
     "source": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202612_03.csv",
-    "date": "2026-12-14",
-    "downloaded_at_jst": "2026-12-15T20:02:09.372290+09:00",
+    "date": "2026-12-15",
+    "downloaded_at_jst": "2026-12-16T07:35:38.307126+09:00",
     "status": "ok",
     "period_count": 48,
-    "peak_demand_period": 20,
-    "peak_demand_30min_kwh": 20576000,
-    "peak_supply_actual_30min_kwh": 20576500,
-    "peak_wind_solar_30min_kwh": 1339000
+    "peak_demand_period": 34,
+    "peak_demand_30min_kwh": 20788500,
+    "peak_supply_actual_30min_kwh": 20788500,
+    "peak_wind_solar_30min_kwh": 3731000
   },
   "supply": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/juyo-s1-j.csv",
-    "published_at": "2026-12-15T19:55:00+09:00",
+    "published_at": "2026-12-16T07:30:00+09:00",
     "today": {
-      "date": "2026-12-15",
-      "status": "ok",
-      "demand_peak_mw": 41600,
-      "supply_at_demand_peak_mw": 46920,
-      "demand_peak_time": "17:00～18:00",
-      "usage_peak_percent": 89.0,
-      "usage_peak_time": "6:00～7:00"
-    },
-    "tomorrow": {
       "date": "2026-12-16",
       "status": "ok",
-      "demand_peak_mw": 42460,
-      "supply_at_demand_peak_mw": 47870,
+      "demand_peak_mw": 41590,
+      "supply_at_demand_peak_mw": 46740,
       "demand_peak_time": "9:00～10:00",
-      "usage_peak_percent": 88.0,
+      "usage_peak_percent": 89.0,
       "usage_peak_time": "5:00～6:00"
+    },
+    "tomorrow": {
+      "date": "2026-12-17",
+      "status": "not_published"
     }
   }
 }
