@@ -8,14 +8,14 @@ import csv
 import io
 import json
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from http.cookiejar import CookieJar
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 
-from fetch_jepx import JST
+JST = timezone(timedelta(hours=9), name="JST")
 
 SOURCE = "https://hjks.jepx.or.jp/hjks/outages"
 COLUMNS = {
