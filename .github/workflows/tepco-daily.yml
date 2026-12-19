@@ -38,7 +38,10 @@ jobs:
         run: |
             for attempt in $(seq 1 11); do
               echo "$(TZ=Asia/Tokyo date -Iseconds) attempt $attempt/11"
-              if timeout 240 python scripts/fetch_tepco.py; then exit 0; fi
+              result=0
+              timeout 240 python scripts/fetch_tepco.py || result=$?
+              if [ "$result" -eq 0 ]; then exit 0; fi
+              if [ "$result" -eq 2 ]; then exit 2; fi
               if [ "$attempt" -lt 11 ]; then sleep 300; fi
             done
             exit 1

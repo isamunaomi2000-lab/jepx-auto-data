@@ -16,6 +16,19 @@ OUTPUT = Path("data/tepco")
 DOWNLOAD_PAGE = "https://www.tepco.co.jp/forecast/html/area-download-j.html"
 
 
+class SourceAccessStopped(RuntimeError):
+    """An explicit source rejection must stop this collection attempt."""
+
+    def __init__(self, error):
+        self.http_status = error.code
+        super().__init__(f"HTTP {error.code}: source access rejected; collection stopped")
+
+
+def stop_on_rejection(error):
+    if error.code in (401, 403, 429):
+        raise SourceAccessStopped(error) from error
+
+
 def download(filename):
     headers = {"Referer": DOWNLOAD_PAGE}
     if not filename.endswith(".zip"):
@@ -25,12 +38,17 @@ def download(filename):
         with urlopen(Request(url, headers=headers), timeout=25) as response:
             return response.read(), response.url
     except HTTPError as error:
-        if not filename.endswith(".zip") or error.code not in (403, 404):
+        stop_on_rejection(error)
+        if not filename.endswith(".zip") or error.code != 404:
             raise
     # The operator serves the monthly archives on both official hostnames.
     alternate = url.replace("https://www4.tepco.co.jp/", "https://www.tepco.co.jp/", 1)
-    with urlopen(Request(alternate, headers=headers), timeout=25) as response:
-        return response.read(), response.url
+    try:
+        with urlopen(Request(alternate, headers=headers), timeout=25) as response:
+            return response.read(), response.url
+    except HTTPError as error:
+        stop_on_rejection(error)
+        raise
 
 
 def rows_from_csv(raw):
@@ -144,6 +162,9 @@ def collect_actual(target, now):
     try:
         with urlopen(request, timeout=25) as response:
             return {**actual, "source": response.url, **summarize_supply_actual(response.read(), target)}
+    except HTTPError as error:
+        stop_on_rejection(error)
+        archive_error = str(error)
     except (OSError, ValueError, KeyError) as error:
         archive_error = str(error)
 
@@ -154,6 +175,11 @@ def collect_actual(target, now):
         with ZipFile(io.BytesIO(raw), metadata_encoding="cp932") as archive:
             return {**actual, "source": source, "archive_member": member,
                     **summarize_area(archive.read(member), target, forecast=False)}
+    except SourceAccessStopped:
+        raise
+    except HTTPError as error:
+        stop_on_rejection(error)
+        return {**actual, "status": "error", "error": f"monthly CSV: {archive_error}; archive: {error}"}
     except Exception as error:
         return {**actual, "status": "error", "error": f"monthly CSV: {archive_error}; archive: {error}"}
 
@@ -162,6 +188,22 @@ def collect(now):
     history = OUTPUT / "history"
     history.mkdir(parents=True, exist_ok=True)
     results = {}
+    def stopped(label, error):
+        results[label] = {
+            **results.get(label, {}), "status": "stopped",
+            "http_status": error.http_status, "error": str(error),
+            "checked_at_jst": now.isoformat(),
+        }
+        for pending in ("today", "tomorrow", "yesterday_actual", "supply"):
+            if pending not in results:
+                results[pending] = {
+                    "status": "not_attempted", "reason": "source rejection stopped collection",
+                    "checked_at_jst": now.isoformat(),
+                }
+        (OUTPUT / "download_status.json").write_text(
+            json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+        )
+        return results
     for offset, (label, filename) in enumerate(SOURCES.items()):
         target = now.date() + timedelta(days=offset)
         details = {"source": BASE + filename, "date": target.isoformat(), "downloaded_at_jst": now.isoformat()}
@@ -172,14 +214,22 @@ def collect(now):
                 timestamp = now.strftime("%Y%m%d_%H%M%S")
                 (OUTPUT / f"{label}_latest.csv").write_bytes(raw)
                 (history / f"{target:%Y%m%d}_{label}_{timestamp}.csv").write_bytes(raw)
+        except SourceAccessStopped as error:
+            results[label] = details
+            return stopped(label, error)
         except Exception as error:
             details.update(status="error", error=str(error))
         results[label] = details
 
     target = now.date() - timedelta(days=1)
-    results["yesterday_actual"] = collect_actual(target, now)
+    try:
+        results["yesterday_actual"] = collect_actual(target, now)
+    except SourceAccessStopped as error:
+        return stopped("yesterday_actual", error)
     try:
         results["supply"] = summarize_supply(now)
+    except SourceAccessStopped as error:
+        return stopped("supply", error)
     except Exception as error:
         results["supply"] = {"source": BASE + "juyo-s1-j.csv", "status": "error", "error": str(error)}
 
@@ -192,5 +242,7 @@ def collect(now):
 if __name__ == "__main__":
     results = collect(datetime.now(JST))
     print(json.dumps(results, ensure_ascii=False, indent=2))
+    if any(item.get("status") == "stopped" for item in results.values()):
+        raise SystemExit(2)
     if any(item.get("status") == "error" for item in results.values()):
         raise SystemExit(1)
