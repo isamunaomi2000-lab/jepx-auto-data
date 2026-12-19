@@ -2,6 +2,8 @@
 import csv
 import io
 import json
+import os
+import tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError
@@ -184,10 +186,85 @@ def collect_actual(target, now):
         return {**actual, "status": "error", "error": f"monthly CSV: {archive_error}; archive: {error}"}
 
 
+
+def retry_state(now):
+    """Reuse only completed sources from this exact Actions run and attempt."""
+    context = {
+        "run_id": os.environ.get("GITHUB_RUN_ID"),
+        "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        "target_day": now.date().isoformat(),
+    }
+    previous = {}
+    if context["run_id"] and context["run_attempt"]:
+        try:
+            saved = json.loads((OUTPUT / "download_status.json").read_text(encoding="utf-8"))
+            if saved.get("_execution", {}).get("context") == context:
+                previous = saved
+        except (OSError, ValueError, TypeError, AttributeError):
+            pass
+    results = {}
+    for label, offset in (("today", 0), ("tomorrow", 1), ("yesterday_actual", -1)):
+        item = previous.get(label, {})
+        if not isinstance(item, dict):
+            continue
+        if item.get("status") not in ("ok", "not_published"):
+            continue
+        if item.get("date") != (now.date() + timedelta(days=offset)).isoformat():
+            continue
+        if label in SOURCES and item.get("status") == "ok":
+            try:
+                checked = summarize_area((OUTPUT / f"{label}_latest.csv").read_bytes(),
+                                         now.date() + timedelta(days=offset), forecast=True)
+                if checked.get("status") != "ok":
+                    continue
+            except (OSError, ValueError, KeyError, IndexError):
+                continue
+        results[label] = item
+    supply = previous.get("supply", {})
+    if not isinstance(supply, dict):
+        supply = {}
+    if (supply.get("today", {}).get("status") == "ok"
+            and supply.get("today", {}).get("date") == now.date().isoformat()
+            and supply.get("status") != "error"):
+        results["supply"] = supply
+    execution = {"context": context, "attempts": previous.get("_execution", {}).get("attempts", [])}
+    attempt = {"started_at_jst": now.isoformat(), "attempted_sources": [], "reused_sources": list(results)}
+    execution["attempts"].append(attempt)
+    results["_execution"] = execution
+    return results, attempt
+
+
+
+def save_results(results, attempt):
+    attempt["completed_at_jst"] = datetime.now(JST).isoformat()
+    attempt["outcomes"] = {
+        label: json.loads(json.dumps(results[label], allow_nan=False))
+        for label in attempt["attempted_sources"] if label in results
+    }
+    content = json.dumps(results, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    path = OUTPUT / "download_status.json"
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUTPUT,
+                                         delete=False) as temporary:
+            temporary_path = Path(temporary.name)
+            temporary.write(content)
+            temporary.flush()
+            os.fsync(temporary.fileno())
+        if json.loads(temporary_path.read_text(encoding="utf-8")) != results:
+            raise ValueError("TEPCO status temporary readback differs")
+        temporary_path.replace(path)
+        if json.loads(path.read_text(encoding="utf-8")) != results:
+            raise ValueError("TEPCO status saved readback differs")
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
+
+
 def collect(now):
     history = OUTPUT / "history"
     history.mkdir(parents=True, exist_ok=True)
-    results = {}
+    results, attempt = retry_state(now)
     def stopped(label, error):
         results[label] = {
             **results.get(label, {}), "status": "stopped",
@@ -200,11 +277,12 @@ def collect(now):
                     "status": "not_attempted", "reason": "source rejection stopped collection",
                     "checked_at_jst": now.isoformat(),
                 }
-        (OUTPUT / "download_status.json").write_text(
-            json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
-        )
+        save_results(results, attempt)
         return results
     for offset, (label, filename) in enumerate(SOURCES.items()):
+        if label in results:
+            continue
+        attempt["attempted_sources"].append(label)
         target = now.date() + timedelta(days=offset)
         details = {"source": BASE + filename, "date": target.isoformat(), "downloaded_at_jst": now.isoformat()}
         try:
@@ -222,20 +300,22 @@ def collect(now):
         results[label] = details
 
     target = now.date() - timedelta(days=1)
-    try:
-        results["yesterday_actual"] = collect_actual(target, now)
-    except SourceAccessStopped as error:
-        return stopped("yesterday_actual", error)
-    try:
-        results["supply"] = summarize_supply(now)
-    except SourceAccessStopped as error:
-        return stopped("supply", error)
-    except Exception as error:
-        results["supply"] = {"source": BASE + "juyo-s1-j.csv", "status": "error", "error": str(error)}
+    if "yesterday_actual" not in results:
+        attempt["attempted_sources"].append("yesterday_actual")
+        try:
+            results["yesterday_actual"] = collect_actual(target, now)
+        except SourceAccessStopped as error:
+            return stopped("yesterday_actual", error)
+    if "supply" not in results:
+        attempt["attempted_sources"].append("supply")
+        try:
+            results["supply"] = summarize_supply(now)
+        except SourceAccessStopped as error:
+            return stopped("supply", error)
+        except Exception as error:
+            results["supply"] = {"source": BASE + "juyo-s1-j.csv", "status": "error", "error": str(error)}
 
-    (OUTPUT / "download_status.json").write_text(
-        json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
-    )
+    save_results(results, attempt)
     return results
 
 
