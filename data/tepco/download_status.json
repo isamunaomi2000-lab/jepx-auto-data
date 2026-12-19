@@ -2,18 +2,18 @@
   "today": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_YOSOKU.csv",
     "date": "2026-12-19",
-    "downloaded_at_jst": "2026-12-19T00:51:23.144758+09:00",
+    "downloaded_at_jst": "2026-12-19T09:35:52.104523+09:00",
     "status": "ok",
     "period_count": 48,
     "peak_demand_period": 38,
-    "peak_demand_30min_kwh": 16831000,
-    "peak_generation_30min_kwh": 14721500,
-    "peak_wind_solar_30min_kwh": 2801098
+    "peak_demand_30min_kwh": 16691500,
+    "peak_generation_30min_kwh": 14006000,
+    "peak_wind_solar_30min_kwh": 3142523
   },
   "tomorrow": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_ONCE_YOSOKU.csv",
     "date": "2026-12-20",
-    "downloaded_at_jst": "2026-12-19T00:51:23.144758+09:00",
+    "downloaded_at_jst": "2026-12-19T09:35:52.104523+09:00",
     "status": "not_published",
     "published_metadata_date": "20261219",
     "period_count": 0
@@ -21,7 +21,7 @@
   "yesterday_actual": {
     "source": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202612_03.csv",
     "date": "2026-12-18",
-    "downloaded_at_jst": "2026-12-19T00:51:23.144758+09:00",
+    "downloaded_at_jst": "2026-12-19T09:35:52.104523+09:00",
     "status": "ok",
     "period_count": 48,
     "peak_demand_period": 19,
@@ -31,15 +31,15 @@
   },
   "supply": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/juyo-s1-j.csv",
-    "published_at": "2026-12-19T00:45:00+09:00",
+    "published_at": "2026-12-19T09:30:00+09:00",
     "today": {
       "date": "2026-12-19",
       "status": "ok",
-      "demand_peak_mw": 33630,
-      "supply_at_demand_peak_mw": 37370,
+      "demand_peak_mw": 33360,
+      "supply_at_demand_peak_mw": 38260,
       "demand_peak_time": "18:00～19:00",
       "usage_peak_percent": 89.0,
-      "usage_peak_time": "4:00～5:00"
+      "usage_peak_time": "0:00～1:00"
     },
     "tomorrow": {
       "date": "2026-12-20",
