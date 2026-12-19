@@ -3,19 +3,35 @@ import argparse
 import time
 import os
 import subprocess
+import re
 from tempfile import TemporaryDirectory
 import csv
 import io
 import json
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from http.cookiejar import CookieJar
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener
+from urllib.error import HTTPError
 
-from fetch_jepx import JST
+JST = timezone(timedelta(hours=9), "JST")
+STOP_HTTP_CODES = {401, 403, 429}
+
+
+def stopped_http_code(error):
+    if isinstance(error, HTTPError):
+        return error.code if error.code in STOP_HTTP_CODES else None
+    if isinstance(error, subprocess.CalledProcessError):
+        stderr = error.stderr or b""
+        if isinstance(stderr, bytes):
+            stderr = stderr.decode("utf-8", errors="replace")
+        match = re.search(r"requested URL returned error:\s*(\d{3})", stderr, re.IGNORECASE)
+        if match and int(match.group(1)) in STOP_HTTP_CODES:
+            return int(match.group(1))
+    return None
 
 SOURCE = "https://hjks.jepx.or.jp/hjks/outages"
 COLUMNS = {
@@ -69,14 +85,14 @@ def download():
         with TemporaryDirectory() as directory:
             cookies = str(Path(directory) / "cookies")
             page = subprocess.run(
-                [*options, "--cookie-jar", cookies, SOURCE], check=True, stdout=subprocess.PIPE,
+                [*options, "--cookie-jar", cookies, SOURCE], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             ).stdout
             url, body = export_request(page)
             raw = subprocess.run(
                 [*options, "--cookie", cookies, "--referer", SOURCE,
                  "--header", "Content-Type: application/x-www-form-urlencoded",
                  "--data-binary", "@-", url],
-                input=body, check=True, stdout=subprocess.PIPE,
+                input=body, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             ).stdout
         return raw.decode("cp932")
 
@@ -147,6 +163,10 @@ if __name__ == "__main__":
             break
         except Exception as error:
             print(f"HJKS failure: {error}", flush=True)
+            stop_code = stopped_http_code(error)
+            if stop_code is not None:
+                print(f"HJKS access stopped: HTTP {stop_code}; no retry", flush=True)
+                raise
             if args.csv or attempt == 11:
                 raise
             time.sleep(300)
