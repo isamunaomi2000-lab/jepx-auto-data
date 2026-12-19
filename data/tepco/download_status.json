@@ -36,19 +36,26 @@
   },
   "supply": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/juyo-s1-j.csv",
-    "published_at": "2026-12-19T09:30:00+09:00",
+    "published_at": "2026-12-19T20:30:00+09:00",
     "today": {
       "date": "2026-12-19",
       "status": "ok",
-      "demand_peak_mw": 33360,
-      "supply_at_demand_peak_mw": 38260,
+      "demand_peak_mw": 33320,
+      "supply_at_demand_peak_mw": 40040,
       "demand_peak_time": "18:00～19:00",
       "usage_peak_percent": 89,
       "usage_peak_time": "0:00～1:00"
     },
     "tomorrow": {
       "date": "2026-12-20",
-      "status": "not_published"
-    }
+      "status": "ok",
+      "demand_peak_mw": 39120,
+      "supply_at_demand_peak_mw": 43860,
+      "demand_peak_time": "18:00～19:00",
+      "usage_peak_percent": 89,
+      "usage_peak_time": "9:00～10:00"
+    },
+    "retrieved_at_jst": "2026-12-19T20:35:41.672287+09:00",
+    "retrieval_mode": "manual_monitor_supplement"
   }
 }
