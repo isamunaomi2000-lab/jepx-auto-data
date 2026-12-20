@@ -1,0 +1,20 @@
+{
+  "target_date": "2026-12-21",
+  "as_of_jst": "2026-12-20T18:26:43.635336+09:00",
+  "mode": "post_auction_supplement",
+  "run_id": "50607467880",
+  "run_attempt": "1",
+  "baseline": "data/predictions/2026-12-21.csv",
+  "source": "data/tepco/tomorrow_latest.csv",
+  "baseline_sha256": "6648f6c584cf13d4a9492b6d7b2cab7da98b9b2f21ff81c64a910612cd1f4fca",
+  "collection_run_id": "50607467880",
+  "collection_status": "ok",
+  "status": "ok",
+  "reason": "48 periods verified",
+  "period_count": 48,
+  "source_published_at_jst": "2026-12-20T18:15:02+09:00",
+  "source_downloaded_at_jst": "2026-12-20T18:26:42.258134+09:00",
+  "source_sha256": "0fdd271c47f47fab5f7620b93d80fc191da0110a07f6673fe60c866e3042c571",
+  "output": "data/tepco/predictions_evening/2026-12-21.csv",
+  "output_sha256": "5d97cd10d2e75b72ea3f65f976551ad1d14825febd0c693e8b87ddeca2eec738"
+}
