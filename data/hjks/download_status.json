@@ -1,0 +1,20 @@
+{
+  "source": "https://hjks.jepx.or.jp/hjks/outages",
+  "target_date": "2026-12-20",
+  "run_id": "50560691082",
+  "run_attempt": "1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at_jst": "2026-12-20T09:41:37.830533+09:00",
+      "completed_at_jst": "2026-12-20T09:41:38.990867+09:00",
+      "status": "stopped",
+      "error_type": "CalledProcessError",
+      "curl_exit_code": 35,
+      "kind": "tls_handshake_error",
+      "stop": true,
+      "diagnostic": "curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_ILLEGAL_MESSAGE (0x80090326) - This error usually occurs when a fatal SSL/TLS alert is received (e.g. handshake failed). More detail may be available in the Windows System event log."
+    }
+  ],
+  "status": "stopped"
+}
