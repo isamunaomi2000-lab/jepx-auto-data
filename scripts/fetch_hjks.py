@@ -4,6 +4,7 @@ import time
 import os
 import subprocess
 import re
+import tempfile
 from tempfile import TemporaryDirectory
 import csv
 import io
@@ -151,28 +152,92 @@ def collect(now, content):
     }
 
 
+
+def write_json_verified(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8",
+                                         dir=path.parent, delete=False) as file:
+            temporary = Path(file.name)
+            file.write(text)
+            file.flush()
+            os.fsync(file.fileno())
+        if json.loads(temporary.read_text(encoding="utf-8")) != value:
+            raise ValueError("temporary JSON readback mismatch")
+        temporary.replace(path)
+        if json.loads(path.read_text(encoding="utf-8")) != value:
+            raise ValueError("saved JSON readback mismatch")
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def error_details(error):
+    code = stopped_http_code(error)
+    details = {"error_type": type(error).__name__}
+    if code is not None:
+        details.update(kind="access_stopped", http_status=code, stop=True)
+    elif isinstance(error, subprocess.CalledProcessError):
+        details["curl_exit_code"] = error.returncode
+        details["kind"] = {35: "tls_handshake_error", 60: "certificate_validation_error"}.get(
+            error.returncode, "curl_error")
+        details["stop"] = error.returncode in {35, 60}
+    else:
+        details.update(kind="download_or_validation_error", stop=False)
+    if isinstance(error, subprocess.CalledProcessError):
+        stderr = error.stderr or b""
+        if isinstance(stderr, bytes):
+            stderr = stderr.decode("utf-8", errors="replace")
+        # Only curl's diagnostic, never the command, cookie jar or response body.
+        details["diagnostic"] = stderr.strip()[:2000]
+    else:
+        details["diagnostic"] = str(error)[:1000]
+    return details
+
+
+def save_attempts(attempts):
+    write_json_verified(Path("data/hjks/download_status.json"), {
+        "source": SOURCE,
+        "target_date": datetime.now(JST).date().isoformat(),
+        "run_id": os.environ.get("GITHUB_RUN_ID"),
+        "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        "attempts": attempts,
+        "status": attempts[-1]["status"],
+    })
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, help="Official CSV downloaded in a browser")
     args = parser.parse_args()
+    attempts = []
     for attempt in range(1, 12):
+        started = datetime.now(JST).isoformat()
         print(f"{datetime.now(JST).isoformat()} HJKS attempt {attempt}/11", flush=True)
         try:
             content = args.csv.read_bytes().decode("cp932") if args.csv else download()
             result = collect(datetime.now(JST), content)
+            attempts.append({"attempt": attempt, "started_at_jst": started,
+                             "completed_at_jst": datetime.now(JST).isoformat(),
+                             "status": "ok", "source_rows": result["source_rows"]})
+            save_attempts(attempts)
             break
         except Exception as error:
-            print(f"HJKS failure: {error}", flush=True)
-            stop_code = stopped_http_code(error)
-            if stop_code is not None:
-                print(f"HJKS access stopped: HTTP {stop_code}; no retry", flush=True)
-                raise
-            if args.csv or attempt == 11:
+            details = error_details(error)
+            attempts.append({"attempt": attempt, "started_at_jst": started,
+                             "completed_at_jst": datetime.now(JST).isoformat(),
+                             "status": "stopped" if details["stop"] else "failed",
+                             **details})
+            save_attempts(attempts)
+            print("HJKS failure: " + json.dumps(details, ensure_ascii=False), flush=True)
+            if details["stop"] or args.csv or attempt == 11:
                 raise
             time.sleep(300)
     output = Path("data/hjks/latest.json")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_json_verified(output, result)
     print(f'HJKS CSV verified: {result["source_rows"]} source records')
     for day, stats in result["dates"].items():
         print(day, stats["matching_records"], stats["by_category"])
