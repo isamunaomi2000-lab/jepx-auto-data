@@ -209,6 +209,8 @@ def retry_state(now):
             continue
         if item.get("status") not in ("ok", "not_published"):
             continue
+        if label == "tomorrow" and now.hour >= 18 and item.get("status") == "not_published":
+            continue
         if item.get("date") != (now.date() + timedelta(days=offset)).isoformat():
             continue
         if label in SOURCES and item.get("status") == "ok":
@@ -225,7 +227,9 @@ def retry_state(now):
         supply = {}
     if (supply.get("today", {}).get("status") == "ok"
             and supply.get("today", {}).get("date") == now.date().isoformat()
-            and supply.get("status") != "error"):
+            and supply.get("status") != "error"
+            and (now.hour < 18 or (supply.get("tomorrow", {}).get("status") == "ok"
+                                   and supply.get("tomorrow", {}).get("date") == (now.date() + timedelta(days=1)).isoformat()))):
         results["supply"] = supply
     execution = {"context": context, "attempts": previous.get("_execution", {}).get("attempts", [])}
     attempt = {"started_at_jst": now.isoformat(), "attempted_sources": [], "reused_sources": list(results)}
@@ -320,9 +324,14 @@ def collect(now):
 
 
 if __name__ == "__main__":
-    results = collect(datetime.now(JST))
+    now = datetime.now(JST)
+    results = collect(now)
     print(json.dumps(results, ensure_ascii=False, indent=2))
     if any(item.get("status") == "stopped" for item in results.values()):
         raise SystemExit(2)
     if any(item.get("status") == "error" for item in results.values()):
         raise SystemExit(1)
+
+    if now.hour >= 18 and (results.get("tomorrow", {}).get("status") != "ok"
+                           or results.get("supply", {}).get("tomorrow", {}).get("status") != "ok"):
+        raise SystemExit(1)  # Still awaiting evening publication: existing bounded retry.

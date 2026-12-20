@@ -46,6 +46,12 @@ jobs:
             done
             exit 1
 
+      - name: Calculate separate evening supplement
+        id: evening_prediction
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python scripts/predict_jepx_tepco.py --evening
+
       - name: Save forecast data
         run: |
           git config user.name "github-actions[bot]"
@@ -56,5 +62,5 @@ jobs:
             bash scripts/push_data.sh
           fi
       - name: Report TEPCO source failures
-        if: steps.download.outcome == 'failure'
+        if: steps.download.outcome == 'failure' || steps.evening_prediction.outcome == 'failure'
         run: exit 1
