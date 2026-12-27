@@ -1,13 +1,13 @@
 {
   "_execution": {
     "context": {
-      "run_id": "52034295254",
+      "run_id": "52136931695",
       "run_attempt": "1",
-      "target_day": "2026-12-27"
+      "target_day": "2026-12-28"
     },
     "attempts": [
       {
-        "started_at_jst": "2026-12-27T09:53:14.857163+09:00",
+        "started_at_jst": "2026-12-28T01:22:15.822998+09:00",
         "attempted_sources": [
           "today",
           "tomorrow",
@@ -15,52 +15,52 @@
           "supply"
         ],
         "reused_sources": [],
-        "completed_at_jst": "2026-12-27T09:53:16.566638+09:00",
+        "completed_at_jst": "2026-12-28T01:22:17.856194+09:00",
         "outcomes": {
           "today": {
             "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_YOSOKU.csv",
-            "date": "2026-12-27",
-            "downloaded_at_jst": "2026-12-27T09:53:14.857163+09:00",
+            "date": "2026-12-28",
+            "downloaded_at_jst": "2026-12-28T01:22:15.822998+09:00",
             "status": "ok",
             "period_count": 48,
-            "peak_demand_period": 38,
-            "peak_demand_30min_kwh": 20355000,
-            "peak_generation_30min_kwh": 17498500,
-            "peak_wind_solar_30min_kwh": 6781222
+            "peak_demand_period": 19,
+            "peak_demand_30min_kwh": 23067500,
+            "peak_generation_30min_kwh": 20035500,
+            "peak_wind_solar_30min_kwh": 6641933
           },
           "tomorrow": {
             "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_ONCE_YOSOKU.csv",
-            "date": "2026-12-28",
-            "downloaded_at_jst": "2026-12-27T09:53:14.857163+09:00",
+            "date": "2026-12-29",
+            "downloaded_at_jst": "2026-12-28T01:22:15.822998+09:00",
             "status": "not_published",
-            "published_metadata_date": "20261227",
+            "published_metadata_date": "20261228",
             "period_count": 0
           },
           "yesterday_actual": {
             "source": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202612_03.csv",
-            "date": "2026-12-26",
-            "downloaded_at_jst": "2026-12-27T09:53:14.857163+09:00",
+            "date": "2026-12-27",
+            "downloaded_at_jst": "2026-12-28T01:22:15.822998+09:00",
             "status": "ok",
             "period_count": 48,
-            "peak_demand_period": 37,
-            "peak_demand_30min_kwh": 20123000,
-            "peak_supply_actual_30min_kwh": 20124000,
-            "peak_wind_solar_30min_kwh": 2963500
+            "peak_demand_period": 40,
+            "peak_demand_30min_kwh": 19213000,
+            "peak_supply_actual_30min_kwh": 19213000,
+            "peak_wind_solar_30min_kwh": 6568000
           },
           "supply": {
             "source": "https://www4.tepco.co.jp/forecast/html/images/juyo-s1-j.csv",
-            "published_at": "2026-12-27T09:45:00+09:00",
+            "published_at": "2026-12-28T01:15:00+09:00",
             "today": {
-              "date": "2026-12-27",
+              "date": "2026-12-28",
               "status": "ok",
-              "demand_peak_mw": 40660,
-              "supply_at_demand_peak_mw": 45630,
-              "demand_peak_time": "18:00～19:00",
+              "demand_peak_mw": 45650,
+              "supply_at_demand_peak_mw": 50170,
+              "demand_peak_time": "9:00～10:00",
               "usage_peak_percent": 91.0,
               "usage_peak_time": "0:00～1:00"
             },
             "tomorrow": {
-              "date": "2026-12-28",
+              "date": "2026-12-29",
               "status": "not_published"
             }
           }
@@ -70,48 +70,48 @@
   },
   "today": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_YOSOKU.csv",
-    "date": "2026-12-27",
-    "downloaded_at_jst": "2026-12-27T09:53:14.857163+09:00",
+    "date": "2026-12-28",
+    "downloaded_at_jst": "2026-12-28T01:22:15.822998+09:00",
     "status": "ok",
     "period_count": 48,
-    "peak_demand_period": 38,
-    "peak_demand_30min_kwh": 20355000,
-    "peak_generation_30min_kwh": 17498500,
-    "peak_wind_solar_30min_kwh": 6781222
+    "peak_demand_period": 19,
+    "peak_demand_30min_kwh": 23067500,
+    "peak_generation_30min_kwh": 20035500,
+    "peak_wind_solar_30min_kwh": 6641933
   },
   "tomorrow": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/AREA_ONCE_YOSOKU.csv",
-    "date": "2026-12-28",
-    "downloaded_at_jst": "2026-12-27T09:53:14.857163+09:00",
+    "date": "2026-12-29",
+    "downloaded_at_jst": "2026-12-28T01:22:15.822998+09:00",
     "status": "not_published",
-    "published_metadata_date": "20261227",
+    "published_metadata_date": "20261228",
     "period_count": 0
   },
   "yesterday_actual": {
     "source": "https://www.tepco.co.jp/forecast/html/images/eria_jukyu_202612_03.csv",
-    "date": "2026-12-26",
-    "downloaded_at_jst": "2026-12-27T09:53:14.857163+09:00",
+    "date": "2026-12-27",
+    "downloaded_at_jst": "2026-12-28T01:22:15.822998+09:00",
     "status": "ok",
     "period_count": 48,
-    "peak_demand_period": 37,
-    "peak_demand_30min_kwh": 20123000,
-    "peak_supply_actual_30min_kwh": 20124000,
-    "peak_wind_solar_30min_kwh": 2963500
+    "peak_demand_period": 40,
+    "peak_demand_30min_kwh": 19213000,
+    "peak_supply_actual_30min_kwh": 19213000,
+    "peak_wind_solar_30min_kwh": 6568000
   },
   "supply": {
     "source": "https://www4.tepco.co.jp/forecast/html/images/juyo-s1-j.csv",
-    "published_at": "2026-12-27T09:45:00+09:00",
+    "published_at": "2026-12-28T01:15:00+09:00",
     "today": {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "status": "ok",
-      "demand_peak_mw": 40660,
-      "supply_at_demand_peak_mw": 45630,
-      "demand_peak_time": "18:00～19:00",
+      "demand_peak_mw": 45650,
+      "supply_at_demand_peak_mw": 50170,
+      "demand_peak_time": "9:00～10:00",
       "usage_peak_percent": 91.0,
       "usage_peak_time": "0:00～1:00"
     },
     "tomorrow": {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "status": "not_published"
     }
   }
