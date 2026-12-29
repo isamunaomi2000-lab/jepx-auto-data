@@ -1,7 +1,7 @@
 {
   "source": "https://www.jepx.jp/js/csv_read.php?dir=spot_summary&file=spot_summary_2026.csv",
-  "retrieved_at": "2026-12-28T09:56:00.519571+09:00",
-  "row_count": 13056,
+  "retrieved_at": "2026-12-29T12:36:31.659023+09:00",
+  "row_count": 13152,
   "columns": [
     "datetime",
     "Date",
@@ -25,25 +25,25 @@
     "Buy Block Contracted Total Volume kWh"
   ],
   "latest_row": {
-    "datetime": "2026-12-28 23:30:00",
-    "Date": "2026-12-28",
+    "datetime": "2026-12-29 23:30:00",
+    "Date": "2026-12-29",
     "PeriodID": "48",
-    "System Price Yen/kWh": "19.76",
-    "Hokkaido Yen/kWh": "25.76",
-    "Tohoku Yen/kWh": "20.00",
-    "Tokyo Yen/kWh": "20.34",
-    "Chuubu Yen/kWh": "19.87",
-    "Hokuriku Yen/kWh": "19.87",
+    "System Price Yen/kWh": "20.97",
+    "Hokkaido Yen/kWh": "22.75",
+    "Tohoku Yen/kWh": "20.65",
+    "Tokyo Yen/kWh": "20.65",
+    "Chuubu Yen/kWh": "19.57",
+    "Hokuriku Yen/kWh": "11.29",
     "Kansai Yen/kWh": "11.29",
     "Chuugoku Yen/kWh": "11.29",
     "Kyushu Yen/kWh": "11.29",
-    "Shikoku Yen/kWh": "9.42",
-    "Sell Bid Volume kWh": "34200650",
-    "Buy Bid Volume kWh": "24906200",
-    "Contracted Total Volume kWh": "20363750",
-    "Sell Block Bid Total Volume kWh": "12508750",
-    "Sell Block Contracted Total Volume kWh": "2239400",
-    "Buy Block Bid Total Volume kWh": "678150",
-    "Buy Block Contracted Total Volume kWh": "486650"
+    "Shikoku Yen/kWh": "8.20",
+    "Sell Bid Volume kWh": "34357750",
+    "Buy Bid Volume kWh": "24823000",
+    "Contracted Total Volume kWh": "20788400",
+    "Sell Block Bid Total Volume kWh": "14147550",
+    "Sell Block Contracted Total Volume kWh": "3818550",
+    "Buy Block Bid Total Volume kWh": "509850",
+    "Buy Block Contracted Total Volume kWh": "475850"
   }
 }
