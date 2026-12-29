@@ -1,13 +1,13 @@
 {
   "source": "https://hjks.jepx.or.jp/hjks/outages",
-  "target_date": "2026-12-28",
-  "run_id": "52192851795",
+  "target_date": "2026-12-29",
+  "run_id": "52438783667",
   "run_attempt": "1",
   "attempts": [
     {
       "attempt": 1,
-      "started_at_jst": "2026-12-28T09:10:07.627987+09:00",
-      "completed_at_jst": "2026-12-28T09:10:08.655967+09:00",
+      "started_at_jst": "2026-12-29T12:10:09.570208+09:00",
+      "completed_at_jst": "2026-12-29T12:10:10.525053+09:00",
       "status": "stopped",
       "error_type": "CalledProcessError",
       "curl_exit_code": 35,
