@@ -1,0 +1,14 @@
+{
+  "target_date": "2027-01-02",
+  "as_of_jst": "2027-01-01T12:57:44.498339+09:00",
+  "mode": "pre_auction",
+  "run_id": "53085308122",
+  "run_attempt": "1",
+  "baseline": "data/predictions/2027-01-02.csv",
+  "source": "data/tepco/tomorrow_latest.csv",
+  "baseline_sha256": "9f4dbaa660b2e8fc1a89efd163b7907741ce50888e93c0809785fb5ec17cbae4",
+  "collection_run_id": "53072301660",
+  "collection_status": "not_published",
+  "status": "deferred",
+  "reason": "No pre-auction output after 10:00 JST; use evening collection"
+}
